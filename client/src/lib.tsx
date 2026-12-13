@@ -8,11 +8,35 @@ export const CATS: [string, string][] = [['Reflections', 'reflections'], ['Trave
 export const api = axios.create({ baseURL: '/api' });
 api.interceptors.request.use(c => { const t = localStorage.getItem('token'); if (t) c.headers.Authorization = `Bearer ${t}`; return c; });
 
+
 export function usePosts() {
   const [posts, set] = useState<Post[]>([]);
-  useEffect(() => { api.get<Post[]>('/posts').then(r => set(r.data)).catch(() => set([])); }, []);
+
+  useEffect(() => {
+    api.get('/posts')
+      .then(r => {
+        const data = r.data;
+
+        // Support both plain arrays and wrapped API responses
+        const result = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.posts)
+            ? data.posts
+            : Array.isArray(data?.data)
+              ? data.data
+              : [];
+
+        set(result);
+      })
+      .catch(error => {
+        console.error('Failed to fetch posts:', error);
+        set([]);
+      });
+  }, []);
+
   return posts;
 }
+
 export const info = (p: Post) => `${new Date(p.createdAt).toLocaleDateString('en-US', { dateStyle: 'medium' })} • ${Math.max(1, Math.ceil(p.content.split(/\s+/).length / 200))} min read`;
 export const bg = (url?: string) => url ? { backgroundImage: `url("${url}"), linear-gradient(160deg,#e9cdbb,#4d4a48)` } : undefined;
 export const Brand = () => <Link to="/" className="flex items-center gap-3 font-serif text-xl"><Sparkle size={22} />The Curious Human</Link>;
