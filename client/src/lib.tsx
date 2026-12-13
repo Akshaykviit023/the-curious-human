@@ -5,7 +5,8 @@ import { Instagram, Youtube, Linkedin, Github, Search, Sparkle } from 'lucide-re
 
 export type Post = { _id: string; title: string; subtitle?: string; category: string; cover?: string; content: string; published: boolean; views: number; createdAt: string };
 export const CATS: [string, string][] = [['Reflections', 'reflections'], ['Travel', 'travel'], ['Technology', 'technology'], ['Journal', 'journal']];
-export const api = axios.create({ baseURL: import.meta.env.API_URL || '/api', });
+export const api = axios.create({ baseURL: import.meta.env.API_URL, });
+console.log('API BASE URL:', api.defaults.baseURL);
 api.interceptors.request.use(c => { const t = localStorage.getItem('token'); if (t) c.headers.Authorization = `Bearer ${t}`; return c; });
 
 
