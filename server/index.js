@@ -9,9 +9,7 @@ import rateLimit from 'express-rate-limit';
 import { fileURLToPath } from 'url';
 import cors from 'cors';
 
-app.use(cors({
-  origin: 'https://the-curious-human-five.vercel.app'
-}));
+
 
 const { MONGODB_URI, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD_HASH, PORT = 4000 } = process.env;
 if (!MONGODB_URI || !JWT_SECRET || !ADMIN_EMAIL || !ADMIN_PASSWORD_HASH) throw new Error('Fill in your environment variables (see .env.example)');
@@ -25,6 +23,9 @@ const Subscriber = mongoose.model('Subscriber', new mongoose.Schema({ email: { t
 const app = express();
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '1mb' }));
+app.use(cors({
+  origin: 'https://the-curious-human-five.vercel.app'
+}));
 
 const isOwner = req => { try { jwt.verify(req.headers.authorization?.slice(7), JWT_SECRET); return true; } catch { return false; } };
 const owner = (req, res, next) => isOwner(req) ? next() : res.status(401).json({ error: 'Please log in' });
