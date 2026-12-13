@@ -7,6 +7,11 @@ import { v2 as cloudinary } from 'cloudinary';
 import clean from 'sanitize-html';
 import rateLimit from 'express-rate-limit';
 import { fileURLToPath } from 'url';
+import cors from 'cors';
+
+app.use(cors({
+  origin: 'https://the-curious-human-five.vercel.app'
+}));
 
 const { MONGODB_URI, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD_HASH, PORT = 4000 } = process.env;
 if (!MONGODB_URI || !JWT_SECRET || !ADMIN_EMAIL || !ADMIN_PASSWORD_HASH) throw new Error('Fill in your environment variables (see .env.example)');
@@ -54,9 +59,9 @@ app.post('/api/subscribe', limit, async (req, res) => {
 });
 app.get('/api/subscribers/count', owner, async (req, res) => res.json({ count: await Subscriber.countDocuments() }));
 
-const dist = fileURLToPath(new URL('../client/dist', import.meta.url));
-app.use(express.static(dist));
-app.get('/{*path}', (req, res) => res.sendFile('index.html', { root: dist }));
+// const dist = fileURLToPath(new URL('../client/dist', import.meta.url));
+// app.use(express.static(dist));
+// app.get('/{*path}', (req, res) => res.sendFile('index.html', { root: dist }));
 
 await mongoose.connect(MONGODB_URI);
 app.listen(PORT, () => console.log(`Running on ${PORT}`));
