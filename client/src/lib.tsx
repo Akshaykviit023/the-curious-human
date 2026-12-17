@@ -48,24 +48,27 @@ api.interceptors.request.use(config => {
   return config;
 });
 
-// Cloudinary image optimisation
+
+// Optimise Cloudinary images and use AVIF for local images
 export const optimizedImage = (
   url?: string,
   width = 1000
 ): string => {
   if (!url) return '';
 
-  if (!url.includes('res.cloudinary.com')) {
-    return url;
+  // Cloudinary images: automatic format and quality
+  if (url.includes('res.cloudinary.com')) {
+    return url.replace(
+      '/upload/',
+      `/upload/f_auto,q_auto,w_${width},c_limit/`
+    );
   }
 
-  return url.replace(
-    '/upload/',
-    `/upload/f_auto,q_auto,w_${width},c_limit/`
-  );
+  // Local images: change JPG/PNG extensions to AVIF
+  return url.replace(/\.(jpe?g|png)$/i, '.avif');
 };
 
-// Responsive image URLs
+
 export const responsiveImage = (url?: string) => {
   if (!url) return undefined;
 
@@ -78,6 +81,7 @@ export const responsiveImage = (url?: string) => {
     `
   };
 };
+
 
 // Fetch posts
 export function usePosts() {

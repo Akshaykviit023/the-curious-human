@@ -62,7 +62,7 @@ export function Home() {
       <section className="relative isolate min-h-[460px] flex items-center px-10 overflow-hidden bg-stone-800">
 
   <img
-    src="/images/hero.jpg"
+    src="/images/hero.avif"
     alt=""
     aria-hidden="true"
     fetchPriority="high"
@@ -102,7 +102,7 @@ export function Home() {
       </section>
       <section id="subscribe" className="grid md:grid-cols-[2fr_3fr]">
         <blockquote className="p-12 font-serif italic text-2xl">“Not all who wander are lost.”</blockquote>
-        <form onSubmit={subscribe} className="photo p-8 text-white text-center" style={{ backgroundImage: 'linear-gradient(#0007,#0007),url(/images/forest.jpg)' }}>
+        <form onSubmit={subscribe} className="photo p-8 text-white text-center" style={{ backgroundImage: 'linear-gradient(#0007,#0007),url(/images/forest.avif)' }}>
           <h2 className="text-xl font-semibold">Stay in the loop</h2><p className="text-sm mb-3">Get new stories, ideas and updates.</p>
           <div className="flex gap-2"><input name="email" type="email" required placeholder="Your email address" className="input text-ink !bg-white" /><button className="btn">Subscribe</button></div>
           <p role="status">{note}</p>
@@ -118,7 +118,7 @@ export function Home() {
       className="relative isolate overflow-hidden photo h-24 rounded-md flex items-end p-3 text-white text-sm font-semibold transition hover:-translate-y-1"
     >
       <img
-        src={`/images/${slug}.jpg`}
+        src={`/images/${slug}.avif`}
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -157,7 +157,7 @@ const Author = () => (
   <div className="text-center border border-line rounded-md p-5">
     <h3 className="font-serif text-lg">About the Author</h3>
     <img
-  src="/images/author.PNG"
+  src="/images/author.avif"
   alt="August Grey"
   loading="lazy"
   decoding="async"
