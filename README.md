@@ -438,6 +438,8 @@ Cloudinary transformations select the best image format and quality automaticall
 
 **5. Storing rich text safely.** Editor output is HTML, which can't be trusted. The server sanitizes it with an allow-list before saving, so scripts and unsupported markup never reach the database.
 
+**6. Handling temporary API failures and cold starts.** The frontend automatically retries a failed initial request for published posts once, after a two-second delay. Each retry cycle allows up to two total attempts, so a slow or temporarily unavailable API can recover without requiring the visitor to refresh; if both attempts fail, the article list remains empty rather than displaying stale or misleading content.
+
 ---
 
 ## Future Improvements
