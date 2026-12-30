@@ -34,7 +34,7 @@ const API_URL = import.meta.env.API_URL || '/api';
 
 export const api = axios.create({
   baseURL: API_URL,
-  timeout: 15000
+  timeout: 60000
 });
 
 // Attach admin token
@@ -90,25 +90,36 @@ export function usePosts() {
   useEffect(() => {
     let active = true;
 
-    api.get('/posts')
-      .then(response => {
-        const data = response.data;
+    const fetchPosts = async () => {
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          const response = await api.get('/posts');
+          const data = response.data;
 
-        const result = Array.isArray(data)
-          ? data
-          : Array.isArray(data?.posts)
-            ? data.posts
-            : Array.isArray(data?.data)
-              ? data.data
-              : [];
+          const result = Array.isArray(data)
+            ? data
+            : Array.isArray(data?.posts)
+              ? data.posts
+              : Array.isArray(data?.data)
+                ? data.data
+                : [];
 
-        if (active) setPosts(result);
-      })
-      .catch(error => {
-        console.error('Failed to fetch posts:', error);
+          if (active) setPosts(result);
+          return;
+        } catch (error) {
+          console.error(`Fetch posts attempt ${attempt} failed:`, error);
 
-        if (active) setPosts([]);
-      });
+          if (attempt === 2) {
+            if (active) setPosts([]);
+            return;
+          }
+
+          await new Promise(resolve => setTimeout(resolve, 2000));
+        }
+      }
+    };
+
+    fetchPosts();
 
     return () => {
       active = false;
